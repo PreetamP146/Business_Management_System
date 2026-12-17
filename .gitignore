@@ -20,3 +20,8 @@ backend/tmp/
 Thumbs.db
 .vscode/
 .idea/
+
+# Uploaded documents & test artefacts
+backend/uploads/*
+!backend/uploads/.gitkeep
+.playwright-mcp/

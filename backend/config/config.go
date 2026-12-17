@@ -19,6 +19,8 @@ type Config struct {
 	JWTSecret        string
 	JWTExpiryMinutes int
 	CORSAllowOrigins string
+	UploadDir        string
+	SeedSampleData   bool
 }
 
 func LoadConfig() Config {
@@ -42,6 +44,8 @@ func LoadConfig() Config {
 		JWTSecret:        getEnv("JWT_SECRET", "change-me-in-production"),
 		JWTExpiryMinutes: expiryMinutes,
 		CORSAllowOrigins: getEnv("CORS_ALLOW_ORIGINS", "http://localhost:5173"),
+		UploadDir:        getEnv("UPLOAD_DIR", "uploads"),
+		SeedSampleData:   getEnv("SEED_SAMPLE_DATA", "true") == "true",
 	}
 }
 

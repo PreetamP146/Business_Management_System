@@ -1,12 +1,14 @@
 import { FormEvent, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Leaf, Lock, Mail } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowLeft, Lock, Mail } from 'lucide-react';
+import { Logo } from '../components/Logo';
+import { ErrorBox, Field } from '../components/ui';
 import { login } from '../services/authService';
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('preetam@fishfarm.com');
-  const [password, setPassword] = useState('password123');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -16,7 +18,7 @@ export function LoginPage() {
     setLoading(true);
     try {
       await login(email, password);
-      navigate('/home', { replace: true });
+      navigate('/app/dashboard', { replace: true });
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to sign in');
     } finally {
@@ -25,147 +27,31 @@ export function LoginPage() {
   }
 
   return (
-    <div
-      style={{
-        minHeight: '100vh',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#f8fafc',
-        padding: 20,
-      }}
-    >
-      <div
-        style={{
-          width: '100%',
-          maxWidth: 420,
-          backgroundColor: '#ffffff',
-          border: '1px solid #e5e7eb',
-          borderRadius: 16,
-          padding: 32,
-          boxShadow: '0 4px 24px rgba(15, 23, 42, 0.04)',
-        }}
-      >
-        {/* Brand */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 24 }}>
-          <div
-            style={{
-              width: 40,
-              height: 40,
-              borderRadius: '50%',
-              backgroundColor: '#dcfce7',
-              color: '#16a34a',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <Leaf size={20} strokeWidth={2.2} />
-          </div>
-          <div>
-            <div style={{ fontWeight: 700, fontSize: 18, color: '#111827' }}>Business Manager</div>
-            <div style={{ fontSize: 13, color: '#6b7280' }}>Sign in to your account</div>
-          </div>
+    <div className="auth">
+      <aside className="auth-art">
+        <Logo tone="light" size={48} />
+        <div>
+          <h2>One view of the whole <em>Maharana Group.</em></h2>
+          <p>Fish farm, chicken farm, rice mill and tractors — profit, loans, investments and documents, together.</p>
         </div>
-
-        {error && (
-          <div
-            style={{
-              marginBottom: 16,
-              padding: '10px 12px',
-              borderRadius: 10,
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
-              color: '#b91c1c',
-              fontSize: 13,
-              fontWeight: 500,
-            }}
-          >
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div>
-            <label
-              htmlFor="email"
-              style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}
-            >
-              Email
-            </label>
-            <div style={{ position: 'relative' }}>
-              <Mail
-                size={16}
-                color="#9ca3af"
-                style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
-              />
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                style={{
-                  width: '100%',
-                  padding: '10px 12px 10px 38px',
-                  borderRadius: 10,
-                  border: '1px solid #d1d5db',
-                  fontSize: 14,
-                  outline: 'none',
-                }}
-              />
-            </div>
-          </div>
-
-          <div>
-            <label
-              htmlFor="password"
-              style={{ display: 'block', fontSize: 13, fontWeight: 600, color: '#374151', marginBottom: 6 }}
-            >
-              Password
-            </label>
-            <div style={{ position: 'relative' }}>
-              <Lock
-                size={16}
-                color="#9ca3af"
-                style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)' }}
-              />
-              <input
-                id="password"
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="••••••••"
-                style={{
-                  width: '100%',
-                  padding: '10px 12px 10px 38px',
-                  borderRadius: 10,
-                  border: '1px solid #d1d5db',
-                  fontSize: 14,
-                  outline: 'none',
-                }}
-              />
-            </div>
-          </div>
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{
-              marginTop: 4,
-              padding: '11px 16px',
-              borderRadius: 10,
-              border: 'none',
-              backgroundColor: '#16a34a',
-              color: '#ffffff',
-              fontWeight: 600,
-              fontSize: 14,
-              opacity: loading ? 0.7 : 1,
-            }}
-          >
-            {loading ? 'Signing in...' : 'Sign In'}
+        <small style={{ opacity: .55 }}>© {new Date().getFullYear()} Maharana Group</small>
+      </aside>
+      <div className="auth-form-wrap">
+        <form className="auth-form" onSubmit={handleSubmit}>
+          <Link to="/" className="muted" style={{ display: 'inline-flex', gap: 6, alignItems: 'center', textDecoration: 'none', marginBottom: 28 }}>
+            <ArrowLeft size={15} /> Back to website
+          </Link>
+          <h1>Welcome back</h1>
+          <p className="muted" style={{ marginTop: 0, marginBottom: 24 }}>Sign in to manage the group.</p>
+          <ErrorBox message={error} />
+          <Field label="Email">
+            <div className="search"><Mail size={16} /><input type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} /></div>
+          </Field>
+          <Field label="Password">
+            <div className="search"><Lock size={16} /><input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+          </Field>
+          <button className="btn" type="submit" disabled={loading} style={{ width: '100%', marginTop: 8, padding: 12 }}>
+            {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
       </div>
