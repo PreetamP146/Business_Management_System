@@ -1,39 +1,39 @@
-import { useId } from 'react';
-
 /**
- * Maharana Group emblem: two peaks forming an "M" with a rising sun between them,
- * over a wavy line (water / fields) — inside a gold-ringed deep-green roundel.
+ * Maharana Group logo — "Sunrise Fields": a rising sun with rays over two field lines.
+ * `tone="light"` is for dark backgrounds, `"warm"` for the orange sunrise hero.
  */
-export function LogoMark({ size = 40 }: { size?: number }) {
-  const gid = useId();
+type Tone = 'dark' | 'light' | 'warm';
+
+const colors: Record<Tone, { sun: string; field: string }> = {
+  dark: { sun: '#e8892b', field: '#1d5c45' },
+  light: { sun: '#f2a04a', field: '#7fc9a8' },
+  warm: { sun: '#fff3d6', field: '#fff3d6' }, // on the orange sunrise hero
+};
+
+/** `size` is the height in px; the mark is 68:56. */
+export function LogoMark({ size = 40, tone = 'dark' }: { size?: number; tone?: Tone }) {
+  const c = colors[tone];
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" role="img" aria-label="Maharana Group logo">
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1a6b52" />
-          <stop offset="1" stopColor="#0b3226" />
-        </linearGradient>
-      </defs>
-      <circle cx="32" cy="32" r="30" fill={`url(#${gid})`} stroke="#c8a24a" strokeWidth="2.5" />
-      <circle cx="32" cy="32" r="25.5" fill="none" stroke="#c8a24a" strokeOpacity=".35" strokeWidth=".8" />
-      <circle cx="32" cy="22" r="5.5" fill="#e3bd62" />
-      <polyline points="16,45 16,23 32,39 48,23 48,45" fill="none" stroke="#faf7ef" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M20 51 q3 -3 6 0 t6 0 t6 0 t6 0" fill="none" stroke="#c8a24a" strokeWidth="1.8" strokeLinecap="round" />
+    <svg width={(size * 68) / 56} height={size} viewBox="0 0 68 56" role="img" aria-label="Maharana Group logo">
+      <path d="M8 40a26 26 0 0 1 52 0z" fill={c.sun} />
+      <g stroke={c.sun} strokeWidth="3" strokeLinecap="round">
+        <path d="M34 4v6M12 12l4 4M56 12l-4 4M2 28h6M60 28h6" />
+      </g>
+      <path d="M4 46h60M12 52h44" stroke={c.field} strokeWidth="3" strokeLinecap="round" fill="none" />
     </svg>
   );
 }
 
 interface LogoProps {
   size?: number;
-  /** "light" text is for dark backgrounds */
-  tone?: 'dark' | 'light';
+  tone?: Tone;
   compact?: boolean;
 }
 
 export function Logo({ size = 40, tone = 'dark', compact = false }: LogoProps) {
   return (
     <div className={`logo logo-${tone}`}>
-      <LogoMark size={size} />
+      <LogoMark size={size} tone={tone} />
       {!compact && (
         <div className="logo-text">
           <span className="logo-name">Maharana</span>

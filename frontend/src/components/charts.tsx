@@ -3,7 +3,7 @@ import { monthLabel, rupees, rupeesShort } from '../lib/format';
 import type { MonthPoint } from '../lib/types';
 
 export const REVENUE_COLOR = '#1f7a5c';
-export const EXPENSE_COLOR = '#c8a24a';
+export const EXPENSE_COLOR = '#e8892b';
 export const PROFIT_COLOR = '#0d3b2e';
 
 function niceMax(v: number): number {

@@ -78,7 +78,7 @@ export function DashboardPage() {
         </div>
         <div className="card">
           <div className="card-head"><h3>Biggest expenses</h3></div>
-          <RankBars color="#c8a24a" rows={d.expenses_by_category.slice(0, 5).map((r) => ({ label: r.category, value: r.amount }))} />
+          <RankBars color="#e8892b" rows={d.expenses_by_category.slice(0, 5).map((r) => ({ label: r.category, value: r.amount }))} />
         </div>
       </div>
 

@@ -29,7 +29,7 @@ export function LoginPage() {
   return (
     <div className="auth">
       <aside className="auth-art">
-        <Logo tone="light" size={48} />
+        <Logo tone="warm" size={48} />
         <div>
           <h2>One view of the whole <em>Maharana Group.</em></h2>
           <p>Fish farm, chicken farm, rice mill and tractors — profit, loans, investments and documents, together.</p>

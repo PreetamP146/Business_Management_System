@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, Banknote, FolderOpen, Landmark, PiggyBank, ReceiptText, TrendingUp } from 'lucide-react';
-import { Logo, LogoMark } from '../components/Logo';
+import { Logo } from '../components/Logo';
 import { bizMeta } from '../lib/business';
 
 const businesses = [
@@ -23,18 +23,17 @@ export function LandingPage({ signedIn }: { signedIn: boolean }) {
   return (
     <div>
       <section className="site-hero">
-        <div className="site-hero-emblem" aria-hidden><LogoMark size={560} /></div>
         <div className="site-nav">
-          <Logo tone="light" size={46} />
-          <Link to={signedIn ? '/app/dashboard' : '/login'} className="btn btn-gold">{signedIn ? 'Open dashboard' : 'Owner sign in'} <ArrowRight size={16} /></Link>
+          <Logo tone="warm" size={46} />
+          <Link to={signedIn ? '/app/dashboard' : '/login'} className="btn" style={{ background: '#fff', color: '#08261d' }}>{signedIn ? 'Open dashboard' : 'Owner sign in'} <ArrowRight size={16} /></Link>
         </div>
         <div className="site-hero-inner">
           <div className="eyebrow">Farms · Mills · Machines</div>
-          <h1>Rooted in the land. <em>Built to grow.</em></h1>
+          <h1>A new day<br />for the land.</h1>
           <p>Maharana Group brings together four enterprises — fish and poultry farming, rice milling and tractors — under one name, one standard and one set of books.</p>
           <div className="site-hero-actions">
-            <a href="#businesses" className="btn btn-gold">Our businesses</a>
-            <Link to={signedIn ? '/app/dashboard' : '/login'} className="btn btn-ghost" style={{ color: '#faf7ef', borderColor: 'rgba(250,247,239,.35)' }}>Management system</Link>
+            <a href="#businesses" className="btn" style={{ background: '#f2a04a', color: '#08261d' }}>Our businesses</a>
+            <Link to={signedIn ? '/app/dashboard' : '/login'} className="btn btn-ghost" style={{ color: '#fff', borderColor: 'rgba(255,255,255,.55)' }}>Management system</Link>
           </div>
         </div>
       </section>
